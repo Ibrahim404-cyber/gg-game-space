@@ -50,7 +50,7 @@ class MainActivity : ComponentActivity() {
     @Composable
     private fun App() {
         var tab by remember { mutableStateOf(0) }
-        var activated by remember { mutableStateOf(Injector.mode != Injector.Mode.NONE) }
+        var activated by remember { mutableStateOf(Injector.isActive()) }
         var showActivation by remember { mutableStateOf(false) }
 
         val tabs = listOf("Games", "Account", "Lottery", "More")

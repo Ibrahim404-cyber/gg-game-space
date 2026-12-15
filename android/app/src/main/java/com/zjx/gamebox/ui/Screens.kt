@@ -219,7 +219,7 @@ fun AccountScreen(store: AccountStore) {
                     val have = i < store.level
                     Box(
                         Modifier.clip(RoundedCornerShape(100.dp))
-                            .background(if (have) Brush.linearGradient(listOf(C.Primary, C.SelectOrange)) else C.Peach.copy(alpha = 0.12f))
+                            .then(if (have) Modifier.background(Brush.linearGradient(listOf(C.Primary, C.SelectOrange))) else Modifier.background(C.Peach.copy(alpha = 0.12f)))
                             .padding(horizontal = 9.dp, vertical = 5.dp),
                     ) {
                         Text(lv, fontSize = 10.sp, color = if (have) Color.White else C.Peach, fontWeight = FontWeight.Bold)

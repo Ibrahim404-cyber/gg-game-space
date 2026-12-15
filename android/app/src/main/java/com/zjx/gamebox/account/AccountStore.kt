@@ -22,18 +22,32 @@ class AccountStore(context: Context) {
         )
     }
 
-    var email: String? get() = p.getString("email", null) set(v) = p.edit().putString("email", v).apply()
-    var nickname: String get() = p.getString("nickname", "GG Player") ?: "GG Player"
+    var email: String?
+        get() = p.getString("email", null)
+        set(v) = p.edit().putString("email", v).apply()
+
+    var nickname: String
+        get() = p.getString("nickname", "GG Player") ?: "GG Player"
         set(v) = p.edit().putString("nickname", v).apply()
+
     val loggedIn: Boolean get() = email != null
 
-    var points: Int get() = p.getInt("points", 120) set(v) = p.edit().putInt("points", v).apply()
-    var level: Int get() = p.getInt("level", 1) set(v) = p.edit().putInt("level", v).apply()
-    var vip: Boolean get() = p.getBoolean("vip", false) set(v) = p.edit().putBoolean("vip", v).apply()
+    var points: Int
+        get() = p.getInt("points", 120)
+        set(v) = p.edit().putInt("points", v).apply()
+
+    var level: Int
+        get() = p.getInt("level", 1)
+        set(v) = p.edit().putInt("level", v).apply()
+
+    var vip: Boolean
+        get() = p.getBoolean("vip", false)
+        set(v) = p.edit().putBoolean("vip", v).apply()
 
     fun today(): String = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
 
-    var lastCheckIn: String get() = p.getString("last_checkin", "") ?: ""
+    var lastCheckIn: String
+        get() = p.getString("last_checkin", "") ?: ""
         set(v) = p.edit().putString("last_checkin", v).apply()
     val checkedInToday: Boolean get() = lastCheckIn == today()
 

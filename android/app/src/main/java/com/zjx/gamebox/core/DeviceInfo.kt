@@ -29,7 +29,7 @@ class DeviceInfo(private val context: Context) {
 
     fun snapshot(): Snapshot {
         val now = System.currentTimeMillis()
-        val dt = ((now - lastSample).coerceAtLeast(1)) / 1000.0
+        val dtMs = (now - lastSample).coerceAtLeast(1)
 
         // CPU
         val (total, idle) = readCpu()
@@ -51,13 +51,13 @@ class DeviceInfo(private val context: Context) {
         // Battery
         val bat = readBattery()
 
-        // Network
+        // Network (bytes/sec -> KB/s)
         val (rx, tx) = readNet()
-        val down = if (lastRx > 0 && dt > 0) ((rx - lastRx) / dt / 1024) else 0L
-        val up = if (lastTx > 0 && dt > 0) ((tx - lastTx) / dt / 1024) else 0L
+        val down = if (lastRx > 0) ((rx - lastRx) * 1000 / dtMs / 1024).coerceAtLeast(0L) else 0L
+        val up = if (lastTx > 0) ((tx - lastTx) * 1000 / dtMs / 1024).coerceAtLeast(0L) else 0L
         lastRx = rx; lastTx = tx; lastSample = now
 
-        return Snapshot(cpu, usedRam, totalRam, bat.first, bat.second, down.coerceAtLeast(0), up.coerceAtLeast(0))
+        return Snapshot(cpu, usedRam, totalRam, bat.first, bat.second, down, up)
     }
 
     private fun readCpu(): Pair<Long, Long> {
