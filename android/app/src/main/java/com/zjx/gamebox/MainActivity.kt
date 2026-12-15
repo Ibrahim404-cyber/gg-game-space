@@ -102,7 +102,7 @@ val plugs = listOf(
     Plug("Memory booster", "🧹"), Plug("Process info", "📋"), Plug("Unit converter", "🔄"),
 )
 val accountTabs = listOf("Games", "Account", "Lottery", "More")
-val accountIcons = listOf(Icons.Filled.VideogameAsset, Icons.Filled.Person, Icons.Filled.Casino, Icons.Filled.Menu)
+val accountIcons = listOf(Icons.Filled.PlayArrow, Icons.Filled.Person, Icons.Filled.Star, Icons.Filled.Menu)
 
 // ---------------------------------------------------------------------------
 // App shell
