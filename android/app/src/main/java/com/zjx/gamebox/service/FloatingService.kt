@@ -201,6 +201,8 @@ class FloatingService : Service() {
         return root
     }
 
+    private fun prefs() = getSharedPreferences("gg_overlay", Context.MODE_PRIVATE)
+
     private fun injectKey(k: String) {
         val df = resources.displayMetrics
         val xf = prefs().getFloat("key_${k}_x", defaultFx(k))
