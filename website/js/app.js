@@ -264,6 +264,7 @@ $('#loginBtn').addEventListener('click', doLogin);
 $('#checkInBlock').addEventListener('click', checkIn);
 $('#spinBtn').addEventListener('click', spin);
 $('#connPill').addEventListener('click', () => setTab('more'));
+$('#openDrawer').addEventListener('click', openDrawer);
 $('#menuHome').addEventListener('click', () => { setTab('games'); });
 $('#menuSettings').addEventListener('click', () => openActivation());
 $('#menuBackdrop').addEventListener('click', closeDrawer);
