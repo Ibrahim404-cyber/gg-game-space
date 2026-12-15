@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary orange (GG Game Space brand, extracted from the APK) -->
+    <color name="jy_blue_1">#f37016</color>
+    <color name="jy_blue_2">#f36916</color>
+    <color name="jy_blue_3">#e37030</color>
+    <color name="peach">#ffa36d</color>
+    <color name="brand_brown">#7b210b</color>
+    <color name="brand_brown_2">#971900</color>
+    <color name="select_orange">#ba4f0f</color>
+    <color name="main_activity_tab_bg_color">#85971c00</color>
+    <color name="main_activity_tab_select_color">#85971c00</color>
+    <color name="common_bg_color">#61971900</color>
+    <color name="warning_background">#8cca1f24</color>
+    <color name="danger_red">#f14668</color>
+    <color name="success_green">#48c78e</color>
+    <color name="ink">#120d0a</color>
+    <color name="panel">#1b130d</color>
+    <color name="white">#ffffff</color>
+    <color name="black">#000000</color>
+</resources>

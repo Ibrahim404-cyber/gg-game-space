@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">GG Game Space</string>
+    <string name="main_tab_games">Games</string>
+    <string name="tab_account">Account</string>
+    <string name="tab_lottery">Lottery</string>
+    <string name="tab_more">More</string>
+    <string name="start_game">Start Game</string>
+    <string name="add_game">Add Game</string>
+</resources>

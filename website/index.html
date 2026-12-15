@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#120d0a">
+<title>GG Game Space</title>
+<link rel="icon" href="assets/icon.jpg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <!-- ======= background ======= -->
+  <div class="bg" aria-hidden="true"></div>
+
+  <!-- ======= page content ======= -->
+  <main class="pages" id="pages">
+
+    <!-- ============ GAMES TAB ============ -->
+    <section class="page active" data-page="games">
+      <header class="screen-head">
+        <h1 class="screen-title">Games</h1>
+        <div class="head-actions">
+          <button class="conn-pill" id="connPill" title="Device connection">
+            <span class="conn-dot" id="connDot"></span>
+            <span id="connText">Not activated</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="warns">
+        <button class="warn" data-nav="more">
+          <span class="warn-icon">!</span>
+          <span class="warn-text">RUN_IN_BACKGROUND permission</span>
+          <span class="warn-arrow">›</span>
+        </button>
+        <button class="warn warn-idle" data-nav="more">
+          <span class="warn-icon">ℹ</span>
+          <span class="warn-text">Not activated. Activate to use all features</span>
+          <span class="warn-arrow">›</span>
+        </button>
+      </div>
+
+      <div class="game-grid" id="gameGrid"></div>
+
+      <div class="quick-row">
+        <button class="btn-chip" id="addGameBtn"><span class="plus">+</span> Add Game</button>
+        <button class="btn-start" id="startGameBtn">
+          <span>Start Game</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ ACCOUNT TAB ============ -->
+    <section class="page" data-page="account">
+      <header class="screen-head">
+        <h1 class="screen-title">Account</h1>
+      </header>
+
+      <div class="account-stack">
+        <!-- login / profile -->
+        <div class="glass card profile-card" id="profileCard">
+          <div class="profile-row">
+            <div class="avatar" id="avatar">G</div>
+            <div class="profile-meta">
+              <div class="profile-name" id="profileName">Please login your account</div>
+              <div class="profile-sub" id="profileSub">Level 1 · Bronze</div>
+            </div>
+            <button class="btn-soft small" id="loginBtn">Login</button>
+          </div>
+          <div class="level-badges" id="levelBadges">
+            <span class="lv lv-1">Bronze</span>
+            <span class="lv lv-2">Silver</span>
+            <span class="lv lv-3">Gold</span>
+            <span class="lv lv-4">Platinum</span>
+            <span class="lv lv-5">Diamond</span>
+            <span class="lv lv-6">Master</span>
+          </div>
+        </div>
+
+        <!-- vip -->
+        <div class="glass card vip-card">
+          <div class="vip-left">
+            <div class="vip-title">VIP Plan</div>
+            <div class="vip-sub">Unlock premium keymap features</div>
+          </div>
+          <button class="btn-primary small" data-nav="account">→</button>
+        </div>
+
+        <!-- checkin -->
+        <div class="glass card wide-grid">
+          <div class="grid-block clickable" id="checkInBlock">
+            <div class="g-title">Daily Check-in</div>
+            <div class="g-sub" id="checkInSub">Tap to claim today's reward</div>
+          </div>
+          <div class="grid-block" id="pointsBlock">
+            <div class="g-title" id="pointsVal">0</div>
+            <div class="g-sub">Points</div>
+          </div>
+        </div>
+
+        <!-- tasks + mall -->
+        <div class="glass card wide-grid">
+          <div class="grid-block clickable" data-nav="tasks">
+            <div class="g-icon">🎯</div>
+            <div class="g-sub">Task &amp; reward</div>
+          </div>
+          <div class="grid-block clickable" data-nav="mall">
+            <div class="g-icon">🛒</div>
+            <div class="g-sub">Points Mall</div>
+          </div>
+          <div class="grid-block clickable" data-nav="redeem">
+            <div class="g-icon">🎟</div>
+            <div class="g-sub">Redeem Code</div>
+          </div>
+          <div class="grid-block clickable" data-nav="history">
+            <div class="g-icon">🧾</div>
+            <div class="g-sub">History</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LOTTERY TAB ============ -->
+    <section class="page" data-page="lottery">
+      <header class="screen-head">
+        <h1 class="screen-title">Lottery</h1>
+      </header>
+      <div class="lottery-wrap">
+        <div class="wheel" id="wheel">
+          <div class="wheel-pin"></div>
+          <div class="wheel-center">SPIN</div>
+        </div>
+        <button class="btn-primary" id="spinBtn">Spin (cost 20 pts)</button>
+        <div class="lottery-log" id="lotteryLog">—</div>
+      </div>
+    </section>
+
+    <!-- ============ MORE TAB ============ -->
+    <section class="page" data-page="more">
+      <header class="screen-head">
+        <h1 class="screen-title">More</h1>
+      </header>
+      <div class="menu-grid" id="menuGrid"></div>
+      <div class="menu-section-title">Activation</div>
+      <div class="act-list">
+        <button class="glass row clickable" data-nav="activate"><span class="row-icon">🛠</span> Activation Assistant <span class="row-arrow">›</span></button>
+        <button class="glass row clickable" data-nav="activate"><span class="row-icon">👑</span> Root activation <span class="row-arrow">›</span></button>
+        <button class="glass row clickable" data-nav="activate"><span class="row-icon">📶</span> Wireless activation <span class="row-arrow">›</span></button>
+        <button class="glass row clickable" data-nav="activate"><span class="row-icon">🔌</span> Wired / Computer <span class="row-arrow">›</span></button>
+        <button class="glass row clickable" data-nav="activate"><span class="row-icon">🪄</span> Shizuku <span class="row-arrow">›</span></button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======= slide-in menu (matches MainMenuView) ======= -->
+  <div class="menu-drawer" id="menuDrawer">
+    <div class="menu-backdrop" id="menuBackdrop"></div>
+    <aside class="menu-panel">
+      <div class="menu-top">
+        <button class="circle-btn" id="menuHome"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5 10v9h5v-5h4v5h5v-9"/></svg></button>
+        <button class="circle-btn" id="menuSettings"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.5-2.4 1a7 7 0 0 0-1.7-1L14.5 3h-5l-.3 3a7 7 0 0 0-1.7 1l-2.4-1-2 3.5 2 1.5A7 7 0 0 0 5 12c0 .3 0 .7.1 1l-2 1.5 2 3.5 2.4-1a7 7 0 0 0 1.7 1l.3 3h5l.3-3a7 7 0 0 0 1.7-1l2.4 1 2-3.5-2-1.5c.1-.3.1-.7.1-1Z"/></svg></button>
+      </div>
+      <div class="menu-grid small" id="drawerGrid"></div>
+    </aside>
+  </div>
+
+  <!-- ======= bottom nav ======= -->
+  <nav class="bottom-bar" id="bottomBar">
+    <button class="tab active" data-nav="games">
+      <svg viewBox="0 0 24 24"><path d="M6 4h12a2 2 0 0 1 2 2v4l-4 2 4 2v4a2 2 0 0 1-2 2h-6l3-2h3V6H6a1 1 0 0 0 0 2h1v2H6a3 3 0 0 1 0-6Z"/></svg>
+      <span>Games</span>
+    </button>
+    <button class="tab" data-nav="account">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 20c0-3.3 3.6-5 8-5s8 1.7 8 5"/></svg>
+      <span>Account</span>
+      <i class="red-dot" id="accountDot"></i>
+    </button>
+    <button class="tab" data-nav="lottery">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z"/><path d="M12 7v5l3.5 2"/></svg>
+      <span>Lottery</span>
+    </button>
+    <button class="tab" data-nav="more">
+      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <span>More</span>
+    </button>
+  </nav>
+
+  <!-- ======= modal sheet ======= -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="sheet" id="sheet"></div>
+  </div>
+
+  <!-- ======= toast ======= -->
+  <div class="toast" id="toast" hidden></div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
