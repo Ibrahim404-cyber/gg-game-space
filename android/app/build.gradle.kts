@@ -1,4 +1,5 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.util.Base64
 
 plugins {
     id("com.android.application")
@@ -18,7 +19,7 @@ val keyPass: String? = System.getenv("KEY_PASSWORD")
 val releaseKeystore: File? = if (!keystoreB64.isNullOrBlank()) {
     val f = File(buildDir, "release-keystore.jks")
     f.parentFile?.mkdirs()
-    f.writeBytes(java.util.Base64.getDecoder().decode(keystoreB64))
+    f.writeBytes(Base64.getDecoder().decode(keystoreB64))
     f
 } else null
 
