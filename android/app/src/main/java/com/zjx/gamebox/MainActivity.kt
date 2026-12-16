@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -57,9 +58,8 @@ class MainActivity : ComponentActivity() {
         val icons = listOf(Icons.Filled.PlayArrow, Icons.Filled.Person, Icons.Filled.Star, Icons.Filled.Menu)
 
         Box(Modifier.fillMaxSize().background(C.Ink)) {
-            Box(Modifier.fillMaxSize().background(
-                Brush.radialGradient(listOf(Color(0x8CF37016), Color.Transparent), center = androidx.compose.ui.geometry.Offset(1400f, -100f), radius = 1500f)
-            ))
+            ResImage(R.drawable.main_bg, Modifier.fillMaxSize(), ContentScale.Crop)
+            Box(Modifier.fillMaxSize().background(Color(0x19000000)))
             Column(Modifier.fillMaxSize()) {
                 Box(Modifier.weight(1f)) {
                     when (tab) {

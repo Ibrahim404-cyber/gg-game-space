@@ -11,6 +11,7 @@ import android.provider.Settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -33,6 +34,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -43,6 +45,7 @@ import com.zjx.gamebox.account.AccountStore
 import com.zjx.gamebox.core.DeviceInfo
 import com.zjx.gamebox.core.GameManager
 import com.zjx.gamebox.core.Injector
+import com.zjx.gamebox.R
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -95,30 +98,29 @@ fun GamesScreen(activated: Boolean, onActivate: () -> Unit) {
         }
 
         items(games) { g ->
-            GameCard(g.label, selected?.packageName == g.packageName) { selected = g }
+            GameCard(g, selected?.packageName == g.packageName) { selected = g }
         }
 
         item(span = { GridItemSpan(maxLineSpan) }) {
             Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-                Surface(color = C.BrandBrown, shape = RoundedCornerShape(8.dp)) {
-                    Text("+  Add Game", modifier = Modifier.clickable { showAdd = true }.padding(horizontal = 12.dp, vertical = 7.dp), color = Color.White, fontSize = 12.sp)
+                Box(Modifier.height(28.dp).clip(RoundedCornerShape(14.dp)).clickable { showAdd = true }, contentAlignment = Alignment.Center) {
+                    ResImage(R.drawable.add_game_button_bg, Modifier.fillMaxSize(), ContentScale.FillBounds)
+                    Text("+  Add Game", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 12.dp))
                 }
                 Spacer(Modifier.width(12.dp))
-                Button(
-                    onClick = {
-                        selected?.let { g ->
-                            launching = true
-                            GameManager.launch(context, g)
-                        }
-                    },
-                    enabled = selected != null && !launching,
-                    shape = RoundedCornerShape(8.dp),
-                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = C.Primary),
-                    modifier = Modifier.height(36.dp),
+                Box(
+                    Modifier.height(36.dp).widthIn(min = 120.dp).clip(RoundedCornerShape(18.dp))
+                        .clickable(enabled = selected != null && !launching) {
+                            selected?.let { g ->
+                                launching = true
+                                GameManager.launch(context, g)
+                            }
+                        },
+                    contentAlignment = Alignment.Center,
                 ) {
+                    ResImage(R.drawable.start_game_button_bg, Modifier.fillMaxSize(), ContentScale.FillBounds)
                     if (launching) CircularProgressIndicator(Modifier.size(16.dp), color = Color.White, strokeWidth = 2.dp)
-                    else Text("Start Game", fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
+                    else Text("Start Game", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(horizontal = 16.dp))
                 }
             }
         }
@@ -156,21 +158,30 @@ private fun AddGameSheet(onDismiss: () -> Unit) {
 }
 
 @Composable
-private fun GameCard(label: String, selected: Boolean, onClick: () -> Unit) {
-    val initial = (label.firstOrNull() ?: '?').uppercaseChar().toString()
-    Column(
-        Modifier.aspectRatio(150f / 202f).clip(RoundedCornerShape(16.dp))
-            .background(Brush.verticalGradient(listOf(C.Peach.copy(alpha = 0.16f), C.Brown2.copy(alpha = 0.14f))))
-            .then(if (selected) Modifier.border(1.dp, C.Primary, RoundedCornerShape(16.dp)) else Modifier.border(1.dp, C.Line, RoundedCornerShape(16.dp)))
+private fun GameCard(game: com.zjx.gamebox.core.InstalledGame, selected: Boolean, onClick: () -> Unit) {
+    Box(
+        Modifier.aspectRatio(150f / 202f)
+            .clip(RoundedCornerShape(16.dp))
+            .then(if (selected) Modifier.border(2.dp, C.Primary, RoundedCornerShape(16.dp)) else Modifier)
             .clickable { onClick() },
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
     ) {
-        Box(Modifier.size(64.dp).clip(RoundedCornerShape(16.dp)).background(C.Panel.copy(alpha = 0.7f)), contentAlignment = Alignment.Center) {
-            Text(initial, fontSize = 28.sp, fontWeight = FontWeight.Black, color = C.Primary)
+        ResImage(R.drawable.start_game_item_bg, Modifier.fillMaxSize(), ContentScale.Crop)
+        Column(
+            Modifier.fillMaxSize().padding(vertical = 24.dp, horizontal = 10.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            val icon = remember(game.packageName) { game.icon?.toImageBitmapOrNull() }
+            if (icon != null) {
+                Image(icon, game.label, Modifier.size(84.dp))
+            } else {
+                Box(Modifier.size(64.dp).clip(RoundedCornerShape(16.dp)).background(C.Panel.copy(alpha = 0.7f)), contentAlignment = Alignment.Center) {
+                    Text((game.label.firstOrNull() ?: '?').uppercaseChar().toString(), fontSize = 28.sp, fontWeight = FontWeight.Black, color = C.Primary)
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+            Text(game.label, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth())
         }
-        Spacer(Modifier.height(8.dp))
-        Text(label, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = 6.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
     }
 }
 
