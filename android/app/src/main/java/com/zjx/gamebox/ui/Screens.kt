@@ -14,6 +14,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items as lazyItems
@@ -67,51 +68,58 @@ fun GamesScreen(activated: Boolean, onActivate: () -> Unit) {
     var launching by remember { mutableStateOf(false) }
     var showAdd by remember { mutableStateOf(false) }
 
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 18.dp, end = 18.dp, top = 18.dp, bottom = 14.dp)) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            Text("Games", fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
-            Surface(color = if (activated) C.Success.copy(alpha = 0.16f) else C.Warning, shape = RoundedCornerShape(100.dp)) {
-                Row(Modifier.clickable { onActivate() }.padding(horizontal = 10.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.size(8.dp).clip(CircleShape).background(if (activated) C.Success else C.White))
-                    Spacer(Modifier.width(6.dp))
-                    Text(if (activated) "Activated" else "Not activated", color = Color.White, fontSize = 11.sp)
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(3),
+        modifier = Modifier.fillMaxSize().padding(start = 18.dp, end = 18.dp, top = 18.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        contentPadding = PaddingValues(bottom = 20.dp),
+    ) {
+        item(span = { GridItemSpan(maxLineSpan) }) {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                    Text("Games", fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
+                    Surface(color = if (activated) C.Success.copy(alpha = 0.16f) else C.Warning, shape = RoundedCornerShape(100.dp)) {
+                        Row(Modifier.clickable { onActivate() }.padding(horizontal = 10.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Box(Modifier.size(8.dp).clip(CircleShape).background(if (activated) C.Success else C.White))
+                            Spacer(Modifier.width(6.dp))
+                            Text(if (activated) "Activated" else "Not activated", color = Color.White, fontSize = 11.sp)
+                        }
+                    }
+                }
+                Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                    WarnPill("!", "RUN_IN_BACKGROUND permission") { onActivate() }
+                    WarnPill("ℹ", if (activated) "Injection engine ready" else "Not activated. Activate to inject touches") { onActivate() }
                 }
             }
         }
-        Spacer(Modifier.height(12.dp))
-        Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
-            WarnPill("!", "RUN_IN_BACKGROUND permission") { onActivate() }
-            WarnPill("ℹ", if (activated) "Injection engine ready" else "Not activated. Activate to inject touches") { onActivate() }
-        }
-        Spacer(Modifier.height(16.dp))
 
-        LazyVerticalGrid(GridCells.Fixed(3), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), userScrollEnabled = false) {
-            items(games) { g ->
-                GameCard(g.label, selected?.packageName == g.packageName) { selected = g }
-            }
+        items(games) { g ->
+            GameCard(g.label, selected?.packageName == g.packageName) { selected = g }
         }
 
-        Spacer(Modifier.height(18.dp))
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-            Surface(color = C.BrandBrown, shape = RoundedCornerShape(8.dp)) {
-                Text("+  Add Game", modifier = Modifier.clickable { showAdd = true }.padding(horizontal = 12.dp, vertical = 7.dp), color = Color.White, fontSize = 12.sp)
-            }
-            Spacer(Modifier.width(12.dp))
-            Button(
-                onClick = {
-                    selected?.let { g ->
-                        launching = true
-                        GameManager.launch(context, g)
-                    }
-                },
-                enabled = selected != null && !launching,
-                shape = RoundedCornerShape(8.dp),
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = C.Primary),
-                modifier = Modifier.height(36.dp),
-            ) {
-                if (launching) CircularProgressIndicator(Modifier.size(16.dp), color = Color.White, strokeWidth = 2.dp)
-                else Text("Start Game", fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
+        item(span = { GridItemSpan(maxLineSpan) }) {
+            Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+                Surface(color = C.BrandBrown, shape = RoundedCornerShape(8.dp)) {
+                    Text("+  Add Game", modifier = Modifier.clickable { showAdd = true }.padding(horizontal = 12.dp, vertical = 7.dp), color = Color.White, fontSize = 12.sp)
+                }
+                Spacer(Modifier.width(12.dp))
+                Button(
+                    onClick = {
+                        selected?.let { g ->
+                            launching = true
+                            GameManager.launch(context, g)
+                        }
+                    },
+                    enabled = selected != null && !launching,
+                    shape = RoundedCornerShape(8.dp),
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = C.Primary),
+                    modifier = Modifier.height(36.dp),
+                ) {
+                    if (launching) CircularProgressIndicator(Modifier.size(16.dp), color = Color.White, strokeWidth = 2.dp)
+                    else Text("Start Game", fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
+                }
             }
         }
     }
