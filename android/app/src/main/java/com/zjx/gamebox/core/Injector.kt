@@ -1,16 +1,22 @@
 package com.zjx.gamebox.core
 
+import android.os.Handler
+import android.os.Looper
 import java.io.BufferedReader
 import java.io.InputStreamReader
 
 /**
- * Touch/gesture injection engine via root (`su`).
- * This is the keymapper core: `input tap/swipe` injected as shell (uid 0).
+ * Touch/gesture injection engine via root (`su`), fully non-blocking.
+ * Root detection runs on a background thread so the grant dialog never
+ * freezes the UI (the "stuck at logo" fix).
  */
 object Injector {
 
+    @Volatile
     var rootAvailable: Boolean = false
         private set
+
+    private val mainHandler = Handler(Looper.getMainLooper())
 
     fun hasRoot(): Boolean = try {
         val p = Runtime.getRuntime().exec(arrayOf("su", "-c", "id"))
@@ -19,14 +25,23 @@ object Injector {
         out != null && out.contains("uid=0")
     } catch (t: Throwable) { false }
 
-    fun refresh() { rootAvailable = hasRoot() }
+    /** Background root check; the callback is delivered on the main thread. */
+    fun checkRoot(onResult: ((Boolean) -> Unit)? = null) {
+        Thread {
+            val r = hasRoot()
+            rootAvailable = r
+            onResult?.let { cb -> mainHandler.post { cb(r) } }
+        }.start()
+    }
+
+    fun refresh() = checkRoot()
     fun isActive(): Boolean = rootAvailable
 
-    /** Run a shell command as root (async); callback receives the captured output or an error string. */
+    /** Run a shell command as root (async); callback receives output or an error string. */
     fun exec(cmd: String, cb: ((String?) -> Unit)? = null) {
         Thread {
             try {
-                if (!rootAvailable) refresh()
+                if (!rootAvailable) rootAvailable = hasRoot()
                 if (!rootAvailable) { cb?.invoke("root required"); return@Thread }
                 val p = Runtime.getRuntime().exec(arrayOf("su", "-c", cmd))
                 val out = try {

@@ -106,7 +106,9 @@ class MainActivity : ComponentActivity() {
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     private fun ActivationSheet(onDismiss: () -> Unit, onActivated: () -> Unit) {
-        var root by remember { mutableStateOf(Injector.hasRoot()) }
+        var root by remember { mutableStateOf(Injector.isActive()) }
+        var checking by remember { mutableStateOf(false) }
+        LaunchedEffect(Unit) { Injector.checkRoot { r -> root = r; checking = false } }
 
         ModalBottomSheet(onDismissRequest = onDismiss, containerColor = C.Panel) {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -121,10 +123,13 @@ class MainActivity : ComponentActivity() {
                         Text(if (root) "Root detected — ready" else "No root / su not found", fontSize = 12.sp, color = if (root) C.Success else C.TextDim)
                     }
                     Button(onClick = {
-                        root = Injector.hasRoot(); Injector.refresh()
-                        if (root) { onActivated(); onDismiss() }
+                        checking = true
+                        Injector.checkRoot { r ->
+                            root = r; checking = false
+                            if (r) { onActivated(); onDismiss() }
+                        }
                     }, colors = ButtonDefaults.buttonColors(containerColor = if (root) C.Success else C.Panel2)) {
-                        Text(if (root) "Activate" else "Re-check")
+                        Text(if (checking) "Checking…" else if (root) "Activate" else "Re-check")
                     }
                 }
 
